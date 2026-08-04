@@ -4,10 +4,9 @@ import { openDb } from './database';
 
 const routes = Router();
 
-// Define as categorias permitidas
-const VALID_CATEGORIES = ['JavaScript', 'React', 'Tailwind CSS'];
 
-// Listar todos os flashcards
+const VALID_CATEGORIES = ['JavaScript', 'React', 'Tailwind CSS', 'NodeJS'];
+
 routes.get('/flashcards', async (req, res) => {
   const db = await openDb();
   const flashcards = await db.all('SELECT * FROM flashcards ORDER BY created_at DESC');
@@ -15,16 +14,16 @@ routes.get('/flashcards', async (req, res) => {
   return res.json(flashcards);
 });
 
-// Criar um flashcard
+
 routes.post('/flashcards', async (req, res) => {
   const { question, answer, category } = req.body;
 
-  // Regra: Não deve ser possível criar sem pergunta ou resposta
+
   if (!question || !answer) {
     return res.status(400).json({ error: 'Pergunta e resposta são obrigatórias.' });
   }
 
-  // Regra: A categoria deve ser obrigatória e pré-definida
+
   if (!category) {
     return res.status(400).json({ error: 'A categoria é obrigatória.' });
   }
@@ -35,7 +34,7 @@ routes.post('/flashcards', async (req, res) => {
     });
   }
 
-  // Regra: O id deve ser único
+
   const id = uuidv4();
   const db = await openDb();
 
@@ -47,7 +46,7 @@ routes.post('/flashcards', async (req, res) => {
   return res.status(201).json({ id, question, answer, category });
 });
 
-// Editar um flashcard
+
 routes.put('/flashcards/:id', async (req, res) => {
   const { id } = req.params;
   const { question, answer, category } = req.body;

@@ -11,7 +11,7 @@ const variantStyles = {
     delete: "w-full py-4 bg-[#9E3F4E] text-white hover:opacity-90",
   };
 
-export function Button({ children, variant = "primary", // Se você não passar nada, ele será primary por padrão
+export function Button({ children, variant = "primary", 
   className = "", ...props }: ButtonProps) {
 
   const baseStyles = "flex font-bold  items-center justify-center text-center rounded-full"

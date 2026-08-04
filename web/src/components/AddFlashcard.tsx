@@ -16,12 +16,7 @@ interface FlashcardData {
 interface AddFlashcardProps {
   onClose: () => void;
   initialData?: FlashcardData | null;
-  onSave: (dados: {
-    id?: string;
-    question: string;
-    answer: string;
-    category: string;
-  }) => void;
+  onSave: (dados: Omit<FlashcardData, "id" | "created_at">, id?: string) => void;
 }
 
 export function AddFlashcard({
@@ -37,19 +32,22 @@ export function AddFlashcard({
 
   function handleSave(event: React.FormEvent) {
     event.preventDefault(); 
+  
+    if (!question.trim() || !answer.trim() || !category) {
+      alert("Preencha todos os campos!");
+      return;
+    }
 
-    
-    
-    onSave({
-      id: initialData?.id,
-      question,
-      answer,
-      category,
-    });
+   
+    onSave(
+      { question, answer, category }, 
+      initialData?.id 
+    );  
 
-    
-    onClose();
+   
   }
+
+  
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B0F10]/60 backdrop-blur-[2px]">

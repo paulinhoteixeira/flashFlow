@@ -15,7 +15,7 @@ export async function openDb() {
       id TEXT PRIMARY KEY,
       question TEXT NOT NULL,
       answer TEXT NOT NULL,
-      category TEXT NOT NULL CHECK(category IN ('JavaScript', 'React', 'Tailwind CSS')),
+      category TEXT NOT NULL CHECK(category IN ('JavaScript', 'React', 'Tailwind CSS', 'NodeJS')),
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )
   `);

@@ -1,15 +1,17 @@
 import { Empty } from "./Empty";
 import { Flashcard } from "./Flashcard";
 import type { FlashcardData } from "./AppLayout";
+import { NewFlashcard } from "./NewFlashcard";
 
 
 interface FlashcardsContainerProps {
   flashcards: FlashcardData[];
   onEditCard: (card: FlashcardData) => void;
   onDeleteCard: (card: FlashcardData) => void;
+  onAddNewCard: () => void;
 }
 
-export function FlashcardsContainer({ flashcards, onEditCard, onDeleteCard }: FlashcardsContainerProps) {
+export function FlashcardsContainer({ flashcards, onEditCard, onDeleteCard, onAddNewCard }: FlashcardsContainerProps) {
 
   if (flashcards.length === 0) {
     return (
@@ -33,6 +35,7 @@ export function FlashcardsContainer({ flashcards, onEditCard, onDeleteCard }: Fl
           onDelete={() => onDeleteCard(card)}
         />
       ))}
+      <NewFlashcard onClick={onAddNewCard} />
     </div>
   );
 }
