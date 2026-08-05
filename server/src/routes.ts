@@ -61,7 +61,7 @@ routes.put('/flashcards/:id', async (req, res) => {
 
   const db = await openDb();
   
-  // Verifica se o flashcard existe antes de editar
+
   const flashcard = await db.get('SELECT * FROM flashcards WHERE id = ?', [id]);
   
   if (!flashcard) {
@@ -76,7 +76,7 @@ routes.put('/flashcards/:id', async (req, res) => {
   return res.json({ id, question, answer, category });
 });
 
-// Deletar um flashcard
+
 routes.delete('/flashcards/:id', async (req, res) => {
   const { id } = req.params;
   const db = await openDb();
@@ -89,8 +89,8 @@ routes.delete('/flashcards/:id', async (req, res) => {
 
   await db.run('DELETE FROM flashcards WHERE id = ?', [id]);
 
-  return res.status(204).send(); // 204 significa "No Content" (sucesso sem corpo na resposta)
+  return res.status(204).send(); 
 });
 
-// Exporta as rotas para serem usadas no server.ts
+
 export { routes };
